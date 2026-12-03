@@ -87,7 +87,7 @@ namespace MiracleShoesWPF.Pages
                 // Убираем неудавшуюся запись из контекста, чтобы она не мешала дальше
                 if (user != null)
                 {
-                    Core.Context.Entry(user).State = System.Data.EntityState.Detached;
+                    Core.Context.Entry(user).State = System.Data.Entity.EntityState.Detached;
                 }
                 ShowError("Не удалось зарегистрироваться: " + ex.GetBaseException().Message);
             }

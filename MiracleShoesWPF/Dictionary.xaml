@@ -19,6 +19,15 @@
     <Style TargetType="TextBlock">
         <Setter Property="FontFamily" Value="Calibri"/>
         <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=ComboBox}}" Value="True">
+                <Setter Property="Foreground" Value="#0F172A"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=ComboBoxItem}}" Value="True">
+                <Setter Property="Foreground" Value="#0F172A"/>
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
     <!-- Поле ввода с плейсхолдером: текст подсказки задаётся app:Hint.Text -->

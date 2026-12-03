@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+<PropertyGroup>
+<TargetFramework>net472</TargetFramework>
+<UseWPF>true</UseWPF>
+<EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+<OutputType>WinExe</OutputType>
+<AssemblyName>MiracleShoesWPF</AssemblyName>
+<RootNamespace>MiracleShoesWPF</RootNamespace>
+<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+</PropertyGroup>
+<ItemGroup>
+<PackageReference Include="EntityFramework" Version="6.2.0" />
+<EmbeddedResource Include="Model1.csdl" LogicalName="MiracleShoesWPF.Model1.csdl" />
+<EmbeddedResource Include="Model1.ssdl" LogicalName="MiracleShoesWPF.Model1.ssdl" />
+<EmbeddedResource Include="Model1.msl" LogicalName="MiracleShoesWPF.Model1.msl" />
+</ItemGroup>
+</Project>
+
+

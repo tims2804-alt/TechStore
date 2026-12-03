@@ -46,11 +46,14 @@
 
 1. Откройте `Database/TechStoreDB.sql` в SQL Server Management Studio и выполните целиком
    (скрипт пересоздаёт базу `TechStoreDB`).
-2. Выполните `Database/AddCascade.sql` (каскадное удаление для корзин).
-3. Откройте решение в Visual Studio.
-4. В `App.config` в строке подключения (`data source=...`) укажите свой сервер
-   (например, `.\SQLEXPRESS` или `localhost`).
+2. Восстановите NuGet-пакеты решения (EntityFramework 6.2.0).
+3. Откройте решение `MiracleShoesWPF.slnx` в Visual Studio или соберите `MiracleShoesWPF/TechStore.Wpf.csproj` командой `dotnet build MiracleShoesWPF/TechStore.Wpf.csproj`.
+4. В `App.config` проверьте строку подключения (`data source=.\SQLEXPRESS`). Если имя экземпляра другое, укажите его.
 5. Соберите и запустите проект.
+
+Для сборки нужны .NET SDK с поддержкой Windows Desktop, .NET Framework 4.7.2 Developer Pack и EntityFramework 6.2.0. SDK-проект `TechStore.Wpf.csproj` собран и запущен на SQL Server Express. Старый `MiracleShoesWPF.csproj` сохранён для работы с дизайнером EDMX в Visual Studio.
+
+После установки можно выполнить `Database/Verify.sql`: он проверяет схему и отклонение некорректных данных, откатывая пробные изменения.
 
 ## Тестовые учётные записи
 
@@ -66,7 +69,9 @@
 ## Структура репозитория
 
 ```
-Database/        скрипты базы данных и схема
+MiracleShoesWPF/Database/  скрипт базы данных и схема
 MiracleShoesWPF/ исходный код приложения (Pages, Themes, Dictionary.xaml, модель EF)
 README.md
 ```
+
+Скрипт `TechStoreDB.sql` удаляет одноимённую базу при повторном запуске. Перед запуском сохраните нужные данные. `AddCascade.sql` оставлен для обновления старых установок; после чистой установки он не нужен.
