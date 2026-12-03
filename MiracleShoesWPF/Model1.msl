@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Mapping xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx" Space="C-S">
+        <EntityContainerMapping StorageEntityContainer="Хранилище TechStoreDBModelContainer" CdmEntityContainer="TechStoreDBEntities">
+          <EntitySetMapping Name="cart_items">
+            <EntityTypeMapping TypeName="TechStoreDBModel.cart_items">
+              <MappingFragment StoreEntitySet="cart_items">
+                <ScalarProperty Name="id" ColumnName="id"/>
+                <ScalarProperty Name="cart_id" ColumnName="cart_id"/>
+                <ScalarProperty Name="product_id" ColumnName="product_id"/>
+                <ScalarProperty Name="quantity" ColumnName="quantity"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="carts">
+            <EntityTypeMapping TypeName="TechStoreDBModel.carts">
+              <MappingFragment StoreEntitySet="carts">
+                <ScalarProperty Name="id" ColumnName="id"/>
+                <ScalarProperty Name="user_id" ColumnName="user_id"/>
+                <ScalarProperty Name="created_at" ColumnName="created_at"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="categories">
+            <EntityTypeMapping TypeName="TechStoreDBModel.categories">
+              <MappingFragment StoreEntitySet="categories">
+                <ScalarProperty Name="id" ColumnName="id"/>
+                <ScalarProperty Name="name" ColumnName="name"/>
+                <ScalarProperty Name="description" ColumnName="description"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="deliveries">
+            <EntityTypeMapping TypeName="TechStoreDBModel.deliveries">
+              <MappingFragment StoreEntitySet="deliveries">
+                <ScalarProperty Name="id" ColumnName="id"/>
+                <ScalarProperty Name="order_id" ColumnName="order_id"/>
+                <ScalarProperty Name="address" ColumnName="address"/>
+                <ScalarProperty Name="delivery_method" ColumnName="delivery_method"/>
+                <ScalarProperty Name="delivery_date" ColumnName="delivery_date"/>
+                <ScalarProperty Name="status" ColumnName="status"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="manufacturers">
+            <EntityTypeMapping TypeName="TechStoreDBModel.manufacturers">
+              <MappingFragment StoreEntitySet="manufacturers">
+                <ScalarProperty Name="id" ColumnName="id"/>
+                <ScalarProperty Name="name" ColumnName="name"/>
+                <ScalarProperty Name="country" ColumnName="country"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="order_items">
+            <EntityTypeMapping TypeName="TechStoreDBModel.order_items">
+              <MappingFragment StoreEntitySet="order_items">
+                <ScalarProperty Name="id" ColumnName="id"/>
+                <ScalarProperty Name="order_id" ColumnName="order_id"/>
+                <ScalarProperty Name="product_id" ColumnName="product_id"/>
+                <ScalarProperty Name="quantity" ColumnName="quantity"/>
+                <ScalarProperty Name="price" ColumnName="price"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="orders">
+            <EntityTypeMapping TypeName="TechStoreDBModel.orders">
+              <MappingFragment StoreEntitySet="orders">
+                <ScalarProperty Name="id" ColumnName="id"/>
+                <ScalarProperty Name="user_id" ColumnName="user_id"/>
+                <ScalarProperty Name="seller_id" ColumnName="seller_id"/>
+                <ScalarProperty Name="order_date" ColumnName="order_date"/>
+                <ScalarProperty Name="status" ColumnName="status"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="payments">
+            <EntityTypeMapping TypeName="TechStoreDBModel.payments">
+              <MappingFragment StoreEntitySet="payments">
+                <ScalarProperty Name="id" ColumnName="id"/>
+                <ScalarProperty Name="order_id" ColumnName="order_id"/>
+                <ScalarProperty Name="payment_date" ColumnName="payment_date"/>
+                <ScalarProperty Name="amount" ColumnName="amount"/>
+                <ScalarProperty Name="payment_method" ColumnName="payment_method"/>
+                <ScalarProperty Name="status" ColumnName="status"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="products">
+            <EntityTypeMapping TypeName="TechStoreDBModel.products">
+              <MappingFragment StoreEntitySet="products">
+                <ScalarProperty Name="id" ColumnName="id"/>
+                <ScalarProperty Name="seller_id" ColumnName="seller_id"/>
+                <ScalarProperty Name="category_id" ColumnName="category_id"/>
+                <ScalarProperty Name="manufacturer_id" ColumnName="manufacturer_id"/>
+                <ScalarProperty Name="name" ColumnName="name"/>
+                <ScalarProperty Name="description" ColumnName="description"/>
+                <ScalarProperty Name="price" ColumnName="price"/>
+                <ScalarProperty Name="stock_quantity" ColumnName="stock_quantity"/>
+                <ScalarProperty Name="warranty_months" ColumnName="warranty_months"/>
+                <ScalarProperty Name="is_active" ColumnName="is_active"/>
+                <ScalarProperty Name="created_at" ColumnName="created_at"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sellers">
+            <EntityTypeMapping TypeName="TechStoreDBModel.sellers">
+              <MappingFragment StoreEntitySet="sellers">
+                <ScalarProperty Name="id" ColumnName="id"/>
+                <ScalarProperty Name="user_id" ColumnName="user_id"/>
+                <ScalarProperty Name="shop_name" ColumnName="shop_name"/>
+                <ScalarProperty Name="description" ColumnName="description"/>
+                <ScalarProperty Name="is_active" ColumnName="is_active"/>
+                <ScalarProperty Name="created_at" ColumnName="created_at"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="TechStoreDBModel.users">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="id" ColumnName="id"/>
+                <ScalarProperty Name="first_name" ColumnName="first_name"/>
+                <ScalarProperty Name="last_name" ColumnName="last_name"/>
+                <ScalarProperty Name="email" ColumnName="email"/>
+                <ScalarProperty Name="password_hash" ColumnName="password_hash"/>
+                <ScalarProperty Name="phone" ColumnName="phone"/>
+                <ScalarProperty Name="created_at" ColumnName="created_at"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    

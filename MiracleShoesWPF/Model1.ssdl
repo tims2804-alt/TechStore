@@ -1,0 +1,347 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Schema xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx" Namespace="&#x425;&#x440;&#x430;&#x43D;&#x438;&#x43B;&#x438;&#x449;&#x435; TechStoreDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self">
+        <EntityType Name="cart_items">
+          <Key>
+            <PropertyRef Name="id"/>
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false"/>
+          <Property Name="cart_id" Type="int" Nullable="false"/>
+          <Property Name="product_id" Type="int" Nullable="false"/>
+          <Property Name="quantity" Type="int" Nullable="false"/>
+        </EntityType>
+        <EntityType Name="carts">
+          <Key>
+            <PropertyRef Name="id"/>
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false"/>
+          <Property Name="user_id" Type="int" Nullable="false"/>
+          <Property Name="created_at" Type="datetime2" Precision="0" Nullable="false"/>
+        </EntityType>
+        <EntityType Name="categories">
+          <Key>
+            <PropertyRef Name="id"/>
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false"/>
+          <Property Name="name" Type="nvarchar" MaxLength="100" Nullable="false"/>
+          <Property Name="description" Type="nvarchar(max)"/>
+        </EntityType>
+        <EntityType Name="deliveries">
+          <Key>
+            <PropertyRef Name="id"/>
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false"/>
+          <Property Name="order_id" Type="int" Nullable="false"/>
+          <Property Name="address" Type="nvarchar" MaxLength="255" Nullable="false"/>
+          <Property Name="delivery_method" Type="nvarchar" MaxLength="50" Nullable="false"/>
+          <Property Name="delivery_date" Type="datetime2" Precision="0"/>
+          <Property Name="status" Type="nvarchar" MaxLength="30" Nullable="false"/>
+        </EntityType>
+        <EntityType Name="manufacturers">
+          <Key>
+            <PropertyRef Name="id"/>
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false"/>
+          <Property Name="name" Type="nvarchar" MaxLength="100" Nullable="false"/>
+          <Property Name="country" Type="nvarchar" MaxLength="100"/>
+        </EntityType>
+        <EntityType Name="order_items">
+          <Key>
+            <PropertyRef Name="id"/>
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false"/>
+          <Property Name="order_id" Type="int" Nullable="false"/>
+          <Property Name="product_id" Type="int" Nullable="false"/>
+          <Property Name="quantity" Type="int" Nullable="false"/>
+          <Property Name="price" Type="decimal" Precision="12" Scale="2" Nullable="false"/>
+        </EntityType>
+        <EntityType Name="orders">
+          <Key>
+            <PropertyRef Name="id"/>
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false"/>
+          <Property Name="user_id" Type="int" Nullable="false"/>
+          <Property Name="seller_id" Type="int" Nullable="false"/>
+          <Property Name="order_date" Type="datetime2" Precision="0" Nullable="false"/>
+          <Property Name="status" Type="nvarchar" MaxLength="30" Nullable="false"/>
+        </EntityType>
+        <EntityType Name="payments">
+          <Key>
+            <PropertyRef Name="id"/>
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false"/>
+          <Property Name="order_id" Type="int" Nullable="false"/>
+          <Property Name="payment_date" Type="datetime2" Precision="0"/>
+          <Property Name="amount" Type="decimal" Precision="12" Scale="2" Nullable="false"/>
+          <Property Name="payment_method" Type="nvarchar" MaxLength="50" Nullable="false"/>
+          <Property Name="status" Type="nvarchar" MaxLength="30" Nullable="false"/>
+        </EntityType>
+        <EntityType Name="products">
+          <Key>
+            <PropertyRef Name="id"/>
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false"/>
+          <Property Name="seller_id" Type="int" Nullable="false"/>
+          <Property Name="category_id" Type="int" Nullable="false"/>
+          <Property Name="manufacturer_id" Type="int" Nullable="false"/>
+          <Property Name="name" Type="nvarchar" MaxLength="200" Nullable="false"/>
+          <Property Name="description" Type="nvarchar(max)"/>
+          <Property Name="price" Type="decimal" Precision="12" Scale="2" Nullable="false"/>
+          <Property Name="stock_quantity" Type="int" Nullable="false"/>
+          <Property Name="warranty_months" Type="int"/>
+          <Property Name="is_active" Type="bit" Nullable="false"/>
+          <Property Name="created_at" Type="datetime2" Precision="0" Nullable="false"/>
+        </EntityType>
+        <EntityType Name="sellers">
+          <Key>
+            <PropertyRef Name="id"/>
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false"/>
+          <Property Name="user_id" Type="int" Nullable="false"/>
+          <Property Name="shop_name" Type="nvarchar" MaxLength="100" Nullable="false"/>
+          <Property Name="description" Type="nvarchar(max)"/>
+          <Property Name="is_active" Type="bit" Nullable="false"/>
+          <Property Name="created_at" Type="datetime2" Precision="0" Nullable="false"/>
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="id"/>
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false"/>
+          <Property Name="first_name" Type="nvarchar" MaxLength="100" Nullable="false"/>
+          <Property Name="last_name" Type="nvarchar" MaxLength="100" Nullable="false"/>
+          <Property Name="email" Type="nvarchar" MaxLength="150" Nullable="false"/>
+          <Property Name="password_hash" Type="nvarchar" MaxLength="255" Nullable="false"/>
+          <Property Name="phone" Type="nvarchar" MaxLength="20"/>
+          <Property Name="created_at" Type="datetime2" Precision="0" Nullable="false"/>
+        </EntityType>
+        <Association Name="FK_cart_items_carts">
+          <End Role="carts" Type="Self.carts" Multiplicity="1">
+            <OnDelete Action="Cascade"/>
+          </End>
+          <End Role="cart_items" Type="Self.cart_items" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="carts">
+              <PropertyRef Name="id"/>
+            </Principal>
+            <Dependent Role="cart_items">
+              <PropertyRef Name="cart_id"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_cart_items_products">
+          <End Role="products" Type="Self.products" Multiplicity="1"/>
+          <End Role="cart_items" Type="Self.cart_items" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="products">
+              <PropertyRef Name="id"/>
+            </Principal>
+            <Dependent Role="cart_items">
+              <PropertyRef Name="product_id"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_carts_users">
+          <End Role="users" Type="Self.users" Multiplicity="1"/>
+          <End Role="carts" Type="Self.carts" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id"/>
+            </Principal>
+            <Dependent Role="carts">
+              <PropertyRef Name="user_id"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_deliveries_orders">
+          <End Role="orders" Type="Self.orders" Multiplicity="1">
+            <OnDelete Action="Cascade"/>
+          </End>
+          <End Role="deliveries" Type="Self.deliveries" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="id"/>
+            </Principal>
+            <Dependent Role="deliveries">
+              <PropertyRef Name="order_id"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_items_orders">
+          <End Role="orders" Type="Self.orders" Multiplicity="1">
+            <OnDelete Action="Cascade"/>
+          </End>
+          <End Role="order_items" Type="Self.order_items" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="id"/>
+            </Principal>
+            <Dependent Role="order_items">
+              <PropertyRef Name="order_id"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_items_products">
+          <End Role="products" Type="Self.products" Multiplicity="1"/>
+          <End Role="order_items" Type="Self.order_items" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="products">
+              <PropertyRef Name="id"/>
+            </Principal>
+            <Dependent Role="order_items">
+              <PropertyRef Name="product_id"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_sellers">
+          <End Role="sellers" Type="Self.sellers" Multiplicity="1"/>
+          <End Role="orders" Type="Self.orders" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="sellers">
+              <PropertyRef Name="id"/>
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="seller_id"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_users">
+          <End Role="users" Type="Self.users" Multiplicity="1"/>
+          <End Role="orders" Type="Self.orders" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id"/>
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="user_id"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_payments_orders">
+          <End Role="orders" Type="Self.orders" Multiplicity="1">
+            <OnDelete Action="Cascade"/>
+          </End>
+          <End Role="payments" Type="Self.payments" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="id"/>
+            </Principal>
+            <Dependent Role="payments">
+              <PropertyRef Name="order_id"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_categories">
+          <End Role="categories" Type="Self.categories" Multiplicity="1"/>
+          <End Role="products" Type="Self.products" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="categories">
+              <PropertyRef Name="id"/>
+            </Principal>
+            <Dependent Role="products">
+              <PropertyRef Name="category_id"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_manufacturers">
+          <End Role="manufacturers" Type="Self.manufacturers" Multiplicity="1"/>
+          <End Role="products" Type="Self.products" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="manufacturers">
+              <PropertyRef Name="id"/>
+            </Principal>
+            <Dependent Role="products">
+              <PropertyRef Name="manufacturer_id"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_sellers">
+          <End Role="sellers" Type="Self.sellers" Multiplicity="1"/>
+          <End Role="products" Type="Self.products" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="sellers">
+              <PropertyRef Name="id"/>
+            </Principal>
+            <Dependent Role="products">
+              <PropertyRef Name="seller_id"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_sellers_users">
+          <End Role="users" Type="Self.users" Multiplicity="1"/>
+          <End Role="sellers" Type="Self.sellers" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id"/>
+            </Principal>
+            <Dependent Role="sellers">
+              <PropertyRef Name="user_id"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище TechStoreDBModelContainer">
+          <EntitySet Name="cart_items" EntityType="Self.cart_items" Schema="dbo" store:Type="Tables"/>
+          <EntitySet Name="carts" EntityType="Self.carts" Schema="dbo" store:Type="Tables"/>
+          <EntitySet Name="categories" EntityType="Self.categories" Schema="dbo" store:Type="Tables"/>
+          <EntitySet Name="deliveries" EntityType="Self.deliveries" Schema="dbo" store:Type="Tables"/>
+          <EntitySet Name="manufacturers" EntityType="Self.manufacturers" Schema="dbo" store:Type="Tables"/>
+          <EntitySet Name="order_items" EntityType="Self.order_items" Schema="dbo" store:Type="Tables"/>
+          <EntitySet Name="orders" EntityType="Self.orders" Schema="dbo" store:Type="Tables"/>
+          <EntitySet Name="payments" EntityType="Self.payments" Schema="dbo" store:Type="Tables"/>
+          <EntitySet Name="products" EntityType="Self.products" Schema="dbo" store:Type="Tables"/>
+          <EntitySet Name="sellers" EntityType="Self.sellers" Schema="dbo" store:Type="Tables"/>
+          <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables"/>
+          <AssociationSet Name="FK_cart_items_carts" Association="Self.FK_cart_items_carts">
+            <End Role="carts" EntitySet="carts"/>
+            <End Role="cart_items" EntitySet="cart_items"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_cart_items_products" Association="Self.FK_cart_items_products">
+            <End Role="products" EntitySet="products"/>
+            <End Role="cart_items" EntitySet="cart_items"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_carts_users" Association="Self.FK_carts_users">
+            <End Role="users" EntitySet="users"/>
+            <End Role="carts" EntitySet="carts"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_deliveries_orders" Association="Self.FK_deliveries_orders">
+            <End Role="orders" EntitySet="orders"/>
+            <End Role="deliveries" EntitySet="deliveries"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_order_items_orders" Association="Self.FK_order_items_orders">
+            <End Role="orders" EntitySet="orders"/>
+            <End Role="order_items" EntitySet="order_items"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_order_items_products" Association="Self.FK_order_items_products">
+            <End Role="products" EntitySet="products"/>
+            <End Role="order_items" EntitySet="order_items"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_sellers" Association="Self.FK_orders_sellers">
+            <End Role="sellers" EntitySet="sellers"/>
+            <End Role="orders" EntitySet="orders"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_users" Association="Self.FK_orders_users">
+            <End Role="users" EntitySet="users"/>
+            <End Role="orders" EntitySet="orders"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_payments_orders" Association="Self.FK_payments_orders">
+            <End Role="orders" EntitySet="orders"/>
+            <End Role="payments" EntitySet="payments"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_products_categories" Association="Self.FK_products_categories">
+            <End Role="categories" EntitySet="categories"/>
+            <End Role="products" EntitySet="products"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_products_manufacturers" Association="Self.FK_products_manufacturers">
+            <End Role="manufacturers" EntitySet="manufacturers"/>
+            <End Role="products" EntitySet="products"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_products_sellers" Association="Self.FK_products_sellers">
+            <End Role="sellers" EntitySet="sellers"/>
+            <End Role="products" EntitySet="products"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_sellers_users" Association="Self.FK_sellers_users">
+            <End Role="users" EntitySet="users"/>
+            <End Role="sellers" EntitySet="sellers"/>
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    

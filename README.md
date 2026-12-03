@@ -47,11 +47,11 @@
 1. Откройте `Database/TechStoreDB.sql` в SQL Server Management Studio и выполните целиком
    (скрипт пересоздаёт базу `TechStoreDB`).
 2. Восстановите NuGet-пакеты решения (EntityFramework 6.2.0).
-3. Откройте решение в Visual Studio.
+3. Откройте решение `MiracleShoesWPF.slnx` в Visual Studio или соберите `MiracleShoesWPF/TechStore.Wpf.csproj` командой `dotnet build MiracleShoesWPF/TechStore.Wpf.csproj`.
 4. В `App.config` проверьте строку подключения (`data source=.\SQLEXPRESS`). Если имя экземпляра другое, укажите его.
 5. Соберите и запустите проект.
 
-Для сборки требуется Visual Studio с компонентом «Разработка классических приложений .NET», .NET Framework 4.7.2 и доступ к NuGet. Команда `dotnet msbuild` из одного лишь .NET SDK не компилирует старый WPF-проект с XAML.
+Для сборки нужны .NET SDK с поддержкой Windows Desktop, .NET Framework 4.7.2 Developer Pack и EntityFramework 6.2.0. SDK-проект `TechStore.Wpf.csproj` собран и запущен на SQL Server Express. Старый `MiracleShoesWPF.csproj` сохранён для работы с дизайнером EDMX в Visual Studio.
 
 После установки можно выполнить `Database/Verify.sql`: он проверяет схему и отклонение некорректных данных, откатывая пробные изменения.
 
