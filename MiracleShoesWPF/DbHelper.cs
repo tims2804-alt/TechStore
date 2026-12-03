@@ -12,11 +12,11 @@ namespace MiracleShoesWPF
             {
                 switch (entry.State)
                 {
-                    case System.Data.EntityState.Added:
-                        entry.State = System.Data.EntityState.Detached;
+                    case System.Data.Entity.EntityState.Added:
+                        entry.State = System.Data.Entity.EntityState.Detached;
                         break;
-                    case System.Data.EntityState.Modified:
-                    case System.Data.EntityState.Deleted:
+                    case System.Data.Entity.EntityState.Modified:
+                    case System.Data.Entity.EntityState.Deleted:
                         entry.Reload();
                         break;
                 }

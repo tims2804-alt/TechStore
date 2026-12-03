@@ -84,7 +84,7 @@ GO
 CREATE TABLE carts (
     id         INT IDENTITY(1,1) CONSTRAINT PK_carts PRIMARY KEY,
     user_id    INT NOT NULL CONSTRAINT UQ_carts_user UNIQUE
-                   CONSTRAINT FK_carts_users REFERENCES users(id),
+                   CONSTRAINT FK_carts_users REFERENCES users(id) ON DELETE CASCADE,
     created_at DATETIME2(0) NOT NULL CONSTRAINT DF_carts_created DEFAULT SYSDATETIME()
 );
 GO
@@ -92,7 +92,7 @@ GO
 CREATE TABLE cart_items (
     id         INT IDENTITY(1,1) CONSTRAINT PK_cart_items PRIMARY KEY,
     cart_id    INT NOT NULL CONSTRAINT FK_cart_items_carts REFERENCES carts(id) ON DELETE CASCADE,
-    product_id INT NOT NULL CONSTRAINT FK_cart_items_products REFERENCES products(id),
+    product_id INT NOT NULL CONSTRAINT FK_cart_items_products REFERENCES products(id) ON DELETE CASCADE,
     quantity   INT NOT NULL CONSTRAINT DF_cart_items_qty DEFAULT 1,
     CONSTRAINT UQ_cart_items UNIQUE (cart_id, product_id),
     CONSTRAINT CK_cart_items_qty CHECK (quantity > 0)
@@ -203,14 +203,14 @@ END;
 GO
 
 /* ---------- 4. Тестовые данные ---------- */
--- password_hash в тестовых данных - заглушки. Реальные хеши
--- (SHA-256 с солью) формирует приложение при регистрации.
+-- Тестовые пароли: 123456. Хеши PBKDF2-HMAC-SHA1 (10000 итераций)
+-- совместимы с PasswordHelper; для каждого пользователя отдельная соль.
 
 INSERT INTO users (first_name, last_name, email, password_hash, phone) VALUES
-(N'Иван',  N'Петров',  N'ivan@example.com',  N'HASH_PLACEHOLDER_1', N'+79001112233'),
-(N'Мария', N'Сидорова', N'maria@example.com', N'HASH_PLACEHOLDER_2', N'+79002223344'),
-(N'Алексей', N'Козлов', N'alex@example.com',  N'HASH_PLACEHOLDER_3', N'+79003334455'),
-(N'Ольга', N'Смирнова', N'olga@example.com',  N'HASH_PLACEHOLDER_4', NULL);
+(N'Иван',  N'Петров',  N'ivan@example.com',  N'10000.cFU9AS8SrVxcHqG7VDc8xg==.PyUxaPLgqS/mraAW5cSh9mFtlffDGl1kKQVsQP+XBGA=', N'+79001112233'),
+(N'Мария', N'Сидорова', N'maria@example.com', N'10000.za3oikzkhUrQBGnnHAVXag==.dMglgu4yUFTZMdiSYss3fzjZ5ZPtB4ubiNXYjZ3vb0w=', N'+79002223344'),
+(N'Алексей', N'Козлов', N'alex@example.com',  N'10000.OmH7rHJyf5f7E9rklI9bZg==.pdP68hzxl3KxZjGrQuU6bYqOhHJ0F8PtLz1MlucnM5I=', N'+79003334455'),
+(N'Ольга', N'Смирнова', N'olga@example.com',  N'10000.Tgajvadi5QS7ggYCWTthAQ==.HSh/l8L+AZn88AY5qJEoglx7rvMWpgPu6/9Dkkw0MNY=', NULL);
 
 -- Продавцами становятся пользователи 2 и 3
 INSERT INTO sellers (user_id, shop_name, description) VALUES
